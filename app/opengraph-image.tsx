@@ -5,7 +5,6 @@ export const alt = "NITRO energy drink — zero sugar, full charge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Social share card (Open Graph / X): big NITRO, tagline and the green can. */
 export default async function OpengraphImage() {
   const can = await greenCanImage();
 

@@ -58,7 +58,7 @@ const inputs: {
 
 type Order = { number: string; total: number; name: string };
 
-// The cart lives in localStorage, which the server can't see
+// cart is in localStorage so wait for the client
 const noSubscribe = () => () => {};
 const useHydrated = () =>
   useSyncExternalStore(
@@ -67,7 +67,6 @@ const useHydrated = () =>
     () => false,
   );
 
-/** Delivery details + order summary. Demo only: nothing is sent anywhere. */
 export function Checkout() {
   const { cart, cartCount, cartTotal, setQuantity, clearCart } = useCart();
   const hydrated = useHydrated();
@@ -173,7 +172,6 @@ export function Checkout() {
         Checkout
       </h1>
       <div className="mt-32 grid items-start gap-24 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-32">
-        {/* First on phones and tablets, right column on desktop */}
         <section
           aria-labelledby="summary-title"
           className={cn(
@@ -243,7 +241,6 @@ export function Checkout() {
             charged)
           </p>
           <Button type="submit" className="mt-24 w-full gap-8">
-            {/* Shopping bag */}
             <svg
               aria-hidden
               viewBox="0 0 24 24"

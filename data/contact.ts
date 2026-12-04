@@ -1,2 +1,2 @@
-/** Demo contact details (not a real inbox). */
+/* demo email */
 export const contactEmail = "hello@nitro.com";

@@ -9,19 +9,12 @@ import { scrollToTarget, setLenis } from "@/lib/smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Smooth "butter" scrolling (Lenis), driven by GSAP's ticker so
- * ScrollTrigger animations and the scroll move in the same frame.
- *
- * Also turns every in-page link (`href="#shop"`) into a smooth scroll
- * that lands exactly on its target.
- */
+/* lenis + gsap ticker. also handles #anchor links */
 export function SmoothScroll() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Mobile browsers resize the window when the address bar hides;
-    // don't re-measure the whole page for that.
+    // don't refresh when mobile address bar hides
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     let lenis: Lenis | null = null;

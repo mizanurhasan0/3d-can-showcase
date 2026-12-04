@@ -2,10 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Returns the id of the section currently in view.
- * A section is "active" once its top passes the middle of the screen.
- */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
   const key = ids.join(",");
@@ -17,8 +13,7 @@ export function useActiveSection(ids: string[]) {
     const update = () => {
       frame = 0;
       const line = window.scrollY + window.innerHeight / 2;
-      // The section whose top is closest above the line wins
-      // (nav order is not page order, so compare positions, not array index)
+      // nav order isn't page order, so compare positions
       let current = sectionIds[0];
       let best = -Infinity;
       for (const id of sectionIds) {

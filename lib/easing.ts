@@ -1,7 +1,3 @@
-/**
- * CSS-style cubic-bezier easing as a function (t: 0 → 1).
- * Same math the browser uses for `cubic-bezier(x1, y1, x2, y2)`.
- */
 export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
   const bez = (t: number, a: number, b: number) =>
     3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
@@ -11,7 +7,6 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
   return (x: number) => {
     if (x <= 0) return 0;
     if (x >= 1) return 1;
-    // Find t for this x (Newton steps, then bisection as a fallback)
     let t = x;
     for (let i = 0; i < 6; i++) {
       const d = slope(t, x1, x2);
@@ -31,5 +26,4 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
   };
 }
 
-/** Figma prototype "Ease in and out" (the Smart Animate curve in the design) */
 export const figmaEaseInOut = cubicBezier(0.42, 0, 0.58, 1);

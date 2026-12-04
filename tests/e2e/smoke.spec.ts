@@ -2,7 +2,6 @@ import { expect, test, type Page } from "@playwright/test";
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024;
 
-// Any runtime error on the page fails the test
 let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -26,10 +25,9 @@ test("loads the hero with title, headline and share buttons", async ({ page }) =
 });
 
 test("hero buttons are not covered by the shop below", async ({ page }) => {
-  // A wide window: here the top of the shop shelf overlaps the hero's bottom
   if (!isMobile(page)) await page.setViewportSize({ width: 1920, height: 900 });
   const hero = page.locator('[data-scene="hero"]');
-  // `trial` checks that nothing else would receive the click, without clicking
+  // trial = check it's clickable without clicking
   for (const target of [
     hero.getByRole("link", { name: "Buy Now" }),
     hero.getByRole("link", { name: "More info" }),
@@ -41,13 +39,10 @@ test("hero buttons are not covered by the shop below", async ({ page }) => {
 
 test("the can label still covers the can after a resize", async ({ page }) => {
   const { width, height } = page.viewportSize()!;
-  // Resize and scroll only once the story has taken over the can
   await expect(page.locator("html")).toHaveClass(/story-ready/);
   await page.setViewportSize({ width: Math.round(width * 0.6), height });
-  // About is one screen down. Use the viewport height: just after a resize a
-  // mobile page can still report a stale `innerHeight`
+  // innerHeight can be stale after resize on mobile
   await page.evaluate((y) => window.scrollTo(0, y), height);
-  // Label offset in % of its width; HeroScene → AboutScene → ShopScene set it
   const offset = () =>
     page.locator("[data-can-label]").evaluate((label: HTMLElement) => {
       const { e } = new DOMMatrix(getComputedStyle(label).transform);
@@ -66,7 +61,6 @@ test("navbar link scrolls to the shop", async ({ page }) => {
       .getByRole("link", { name: "Shop" })
       .click();
   }
-  // The shop is the third screen of the story
   const target = await page.evaluate(() => window.innerHeight * 2);
   await expect
     .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })

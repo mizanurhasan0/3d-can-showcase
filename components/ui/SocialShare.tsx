@@ -7,11 +7,6 @@ import { u } from "@/lib/units";
 
 const SHARE_TEXT = "NITRO Energy Drink — zero sugar, high intensity.";
 
-/**
- * The four round icons from the design. Each one shares this page.
- * `className` must position it (e.g. `absolute …`) — the "Link copied"
- * message is placed relative to it.
- */
 export function SocialShare({ className }: { className?: string }) {
   const [message, setMessage] = useState("");
 
@@ -27,7 +22,7 @@ export function SocialShare({ className }: { className?: string }) {
       return;
     }
 
-    // Instagram has no web share link: use the phone share sheet, or copy the link
+    // instagram has no share url
     if (navigator.share) {
       await navigator.share({ title: "NITRO", text: SHARE_TEXT, url }).catch(() => {});
       return;

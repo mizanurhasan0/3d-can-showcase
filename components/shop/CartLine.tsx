@@ -5,7 +5,6 @@ import type { CartItem } from "@/lib/cart";
 const qtyButton =
   "flex size-32 items-center justify-center border border-white/30 fs-16 transition-colors hover:border-brand hover:text-brand";
 
-/** One cart row: picture, name, − / + and the line total. Used by the drawer and checkout. */
 export function CartLine({
   item,
   setQuantity,
@@ -13,7 +12,6 @@ export function CartLine({
 }: {
   item: CartItem;
   setQuantity: (id: string, quantity: number) => void;
-  /** "eager" where the picture is on screen at page load */
   loading?: "eager";
 }) {
   const product = getProduct(item.id)!;

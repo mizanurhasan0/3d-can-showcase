@@ -1,4 +1,3 @@
-/** Pure checkout helpers (no React), so they are easy to test. */
 export type Delivery = {
   name: string;
   phone: string;
@@ -13,14 +12,12 @@ export const emptyDelivery: Delivery = { name: "", phone: "", email: "", address
 
 export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
-/** 7–15 digits; spaces, dashes, brackets and a leading + are allowed. */
 export function isPhone(value: string) {
   const text = value.trim();
   const digits = text.replace(/\D/g, "").length;
   return /^\+?[\d\s()-]+$/.test(text) && digits >= 7 && digits <= 15;
 }
 
-/** An error message for every invalid field, in the order the form shows them. */
 export function validateDelivery({ name, phone, email, address, city }: Delivery): DeliveryErrors {
   const errors: DeliveryErrors = {};
   if (name.trim().length < 2) errors.name = "Please enter your full name.";

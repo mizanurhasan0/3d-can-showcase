@@ -3,23 +3,14 @@ export type GalleryItem = {
   src: string;
   alt: string;
   caption: string;
-  /** "photo" fills the tile, "can" sits on a coloured glow */
   kind: "photo" | "can";
-  /** Glow colour behind a can */
   glow?: string;
-  /** Grid size: big = 2×2, wide = 2×1, tall = 1×2, single = 1×1 */
+  /* big 2x2, wide 2x1, tall 1x2, single 1x1 */
   size: "big" | "wide" | "tall" | "single";
-  /** Image size in px (the lightbox shows it at its own aspect ratio) */
   width: number;
   height: number;
 };
 
-/**
- * All images come from the Figma file. Desktop grid (4 columns):
- *   athlete athlete green red
- *   athlete athlete green sky
- *   label   label   eng   blue
- */
 export const galleryItems: GalleryItem[] = [
   {
     id: "athlete",

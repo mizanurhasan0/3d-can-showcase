@@ -6,22 +6,15 @@ import type { GalleryItem } from "@/data/gallery";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { cn } from "@/lib/cn";
 
-/** Finger travel (px) that counts as a swipe */
+/* min swipe distance (px) */
 const SWIPE = 40;
 
 type LightboxProps = {
   items: GalleryItem[];
-  /** Index of the open image, or null when closed */
   index: number | null;
   onIndexChange: (index: number | null) => void;
 };
 
-/**
- * Full-screen image viewer (native <dialog>: focus trap and Escape for free).
- * Counter + close on top, the image in the middle with arrows on desktop,
- * caption and thumbnails at the bottom. ←/→ keys and swipes change the image;
- * a click on the empty background closes it.
- */
 export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
@@ -35,7 +28,6 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
     if (!item && dialog.open) dialog.close();
   }, [item]);
 
-  // Keep the current thumbnail in view (the row scrolls on small screens)
   useEffect(() => {
     thumbsRef.current
       ?.querySelector('[aria-current="true"]')
@@ -46,7 +38,7 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
   const step = (by: number) => {
     if (index !== null) onIndexChange((index + by + items.length) % items.length);
   };
-  /** Close only when the click hit the empty space itself, not the image or a button */
+  /* close only on empty space */
   const closeOnBackground = (e: MouseEvent) => e.target === e.currentTarget && close();
 
   const onTouchStart = (e: TouchEvent) => (touchX.current = e.touches[0].clientX);
@@ -73,7 +65,6 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
           onClick={closeOnBackground}
           className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-16 p-20 lg:gap-32 lg:px-88 lg:py-40"
         >
-          {/* Top: counter and close */}
           <header className="flex items-center justify-between">
             <p className="font-display fs-24 leading-none text-brand lg:fs-32">
               {pad(index + 1)}
@@ -89,7 +80,6 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
             </button>
           </header>
 
-          {/* Middle: the image, with arrows on desktop */}
           <div className="flex min-h-0 items-center gap-32" onClick={closeOnBackground}>
             <button
               type="button"
@@ -145,7 +135,6 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
             </button>
           </div>
 
-          {/* Bottom: caption and thumbnails */}
           <footer className="flex min-w-0 flex-col items-center gap-16 lg:flex-row lg:items-end lg:justify-between lg:gap-40">
             <h2
               aria-live="polite"

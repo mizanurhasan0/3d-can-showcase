@@ -4,13 +4,11 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { SocialShare } from "@/components/ui/SocialShare";
 import { contactEmail } from "@/data/contact";
 
-/** Not in Figma — built in the same style as the rest of the page. */
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      // scroll-mt: the top padding is smaller than the navbar on mobile
       className="page-container scroll-mt-32 pt-60 pb-80 lg:scroll-mt-12 lg:pt-100 lg:pb-140"
     >
       <SectionHeading id="contact-title" title="Contact">
@@ -30,8 +28,6 @@ export function Contact() {
           </p>
           <SocialShare className="relative" />
 
-          {/* A can on its glow fills the space under the text, down to the
-              bottom of the form card (desktop) */}
           <div aria-hidden className="relative hidden min-h-260 flex-1 lg:block">
             <div className="absolute bottom-0 -left-20 h-48 w-320 rounded-[50%] bg-brand/25 blur-2xl" />
             <Image

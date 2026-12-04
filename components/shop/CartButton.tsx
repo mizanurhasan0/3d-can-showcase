@@ -3,10 +3,7 @@
 import { cn } from "@/lib/cn";
 import { useCart } from "./ShopProvider";
 
-/**
- * Floating cart button (bottom-right). The Figma design has no cart icon,
- * so it only appears once something is in the cart.
- */
+/* not in figma, only shows when cart has items */
 export function CartButton() {
   const { cartCount, setCartOpen } = useCart();
 

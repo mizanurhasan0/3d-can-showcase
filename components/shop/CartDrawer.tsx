@@ -7,13 +7,7 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 import { CartLine } from "./CartLine";
 import { useCart } from "./ShopProvider";
 
-/*
- * Slide in / slide out, pure CSS:
- *  - `open:` is the shown state, `starting:open:` where opening starts from
- *  - `transition-discrete` keeps the dialog on screen (display / top layer)
- *    until the closing slide has finished
- * The backdrop fades its colour and blur the same way.
- */
+/* slide animation in css only, transition-discrete keeps dialog visible while closing */
 const drawerClasses = [
   "fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[420px] bg-panel text-white",
   "translate-x-full open:translate-x-0 starting:open:translate-x-full",
@@ -24,10 +18,6 @@ const drawerClasses = [
   "motion-reduce:transition-none motion-reduce:backdrop:transition-none",
 ].join(" ");
 
-/**
- * Cart panel on the right. Uses the native <dialog> element, so focus is
- * trapped inside and Escape closes it for free.
- */
 export function CartDrawer() {
   const { cart, cartCount, cartTotal, setQuantity, cartOpen, setCartOpen } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -45,7 +35,6 @@ export function CartDrawer() {
     <dialog
       ref={dialogRef}
       onClose={close}
-      // Click on the dark backdrop closes the cart
       onClick={(e) => e.target === e.currentTarget && close()}
       aria-labelledby="cart-title"
       className={drawerClasses}

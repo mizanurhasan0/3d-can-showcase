@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   applicationName: siteName,
   keywords: ["energy drink", "zero sugar", "NITRO", "sports drink"],
   alternates: { canonical: "/" },
-  // The image comes from app/opengraph-image.tsx
   openGraph: {
     type: "website",
     url: "/",
@@ -26,12 +25,7 @@ export const viewport: Viewport = {
   themeColor: "#000000",
 };
 
-/**
- * Sets --page-width (the page width without the scrollbar) before the first
- * paint, and again whenever it changes (resize, scrollbar showing up).
- * See "DESIGN UNITS" in globals.css. Also marks deep links (#shop …) so the
- * flying can waits for the scroll story instead of showing in the hero spot.
- */
+/* sets --page-width before first paint. can-defer is for links like /#shop */
 const bootScript = `(() => {
   const root = document.documentElement;
   const set = () => root.style.setProperty("--page-width", root.clientWidth + "px");

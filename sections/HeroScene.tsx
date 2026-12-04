@@ -3,12 +3,9 @@ import { SceneFrame } from "@/components/story/SceneFrame";
 import { Button } from "@/components/ui/Button";
 import { SocialShare } from "@/components/ui/SocialShare";
 
-/** Screen 1 — Figma frame "Energy Drink 001" */
 export function HeroScene() {
   return (
     <SceneFrame scene="hero">
-      {/* Giant gradient "Nitro" behind the can. Mobile stretches it taller, so
-          it shows around the can as it does on desktop. */}
       <h1 className="text-brand-gradient animate-rise absolute inset-x-0 top-187 text-center font-display fs-118 leading-[1.6] tracking-[-0.03em] whitespace-nowrap max-lg:scale-y-150 lg:-top-13 lg:right-auto lg:left-80 lg:text-left lg:fs-568.5">
         Nitro
       </h1>
@@ -34,7 +31,6 @@ export function HeroScene() {
         </Button>
       </div>
 
-      {/* Mobile: hint that the story continues below (no room on short screens) */}
       <div
         aria-hidden
         className="animate-rise absolute top-684 left-0 flex w-390 flex-col items-center gap-6 [animation-delay:500ms] lg:hidden [@media(max-height:600px)]:hidden"

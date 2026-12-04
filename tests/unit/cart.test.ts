@@ -21,7 +21,6 @@ describe("cart", () => {
   });
 
   it("adds up the total to the cent", () => {
-    // ENG 10.58 × 3 + Red 11
     expect(
       totalPrice([
         { id: "eng", quantity: 3 },

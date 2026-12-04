@@ -24,7 +24,6 @@ export function Footer() {
         <p className="fs-ui-13 text-white/60 lg:fs-ui-14">© 2026 NITRO. All rights reserved.</p>
       </div>
 
-      {/* Giant outlined wordmark, echoing the hero; its lower part fades out */}
       <p
         aria-hidden
         className="text-outline-brand reveal page-container -mb-[0.12em] [mask-image:linear-gradient(to_bottom,black_40%,transparent)] text-center font-display fs-112 leading-[0.85] tracking-[-0.03em] whitespace-nowrap select-none lg:fs-540"

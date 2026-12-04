@@ -4,13 +4,11 @@ import { CanSlot } from "@/components/story/CanSlot";
 import { SceneFrame } from "@/components/story/SceneFrame";
 import { boxClasses, boxVars } from "@/lib/units";
 
-/** Screen 3 — Figma frame "Energy Drink 003". The middle can is the flying can. */
 export function ShopScene() {
   return (
     <SceneFrame scene="shop">
       <h2 className="sr-only">Shop the NITRO range</h2>
 
-      {/* Glowing floor under the middle can (Figma "Ellipse 6") */}
       <div
         className={boxClasses(true)}
         style={boxVars({ x: 117.5, y: 489.5, w: 155, h: 23.4 }, { x: 828, y: 852, w: 265, h: 40 })}

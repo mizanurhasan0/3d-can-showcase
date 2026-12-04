@@ -17,7 +17,6 @@ export default function Home() {
       <SmoothScroll />
       <Navbar />
       <main>
-        {/* Scroll story: Hero → About → Shop, with one flying can */}
         <CanStory>
           <HeroScene />
           <AboutScene />

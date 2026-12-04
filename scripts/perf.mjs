@@ -1,14 +1,4 @@
-/**
- * Measures the page's Core Web Vitals in Google Chrome (via Playwright).
- *
- *   pnpm perf                      # against http://localhost:3100
- *   pnpm perf https://my.site      # against any URL
- *
- * Run it against a production build (`pnpm build && pnpm start`), not
- * `pnpm dev`. Mobile uses the same throttling as Lighthouse's mobile
- * test: 4× slower CPU, 150 ms latency, 1.6 Mbps download.
- * Each profile loads the page 3 times and reports the median.
- */
+/* web vitals check, run against a production build: pnpm perf [url] */
 import { chromium, devices } from "@playwright/test";
 
 const url = process.argv[2] ?? "http://localhost:3100";
@@ -23,7 +13,6 @@ const profiles = [
   },
 ];
 
-/** Runs in the page before anything else: records LCP, CLS and long tasks. */
 function observeVitals() {
   const vitals = { lcp: 0, cls: 0, longTasks: [] };
   window.__vitals = vitals;
@@ -39,7 +28,6 @@ function observeVitals() {
   }).observe({ type: "longtask", buffered: true });
 }
 
-/** Reads the results inside the page. */
 function readVitals() {
   const nav = performance.getEntriesByType("navigation")[0];
   const fcp = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0;
@@ -51,7 +39,7 @@ function readVitals() {
     fcp,
     lcp,
     cls,
-    // Total Blocking Time: the part of each long task after FCP above 50 ms
+    // total blocking time
     tbt: longTasks
       .filter((t) => t.start >= fcp)
       .reduce((sum, t) => sum + Math.max(0, t.duration - 50), 0),
@@ -85,7 +73,7 @@ for (const profile of profiles) {
     }
     await page.addInitScript(observeVitals);
     await page.goto(url, { waitUntil: "load" });
-    await page.waitForTimeout(3000); // let late paints and long tasks land
+    await page.waitForTimeout(3000);
     results.push(await page.evaluate(readVitals));
     await context.close();
   }
@@ -107,7 +95,6 @@ for (const profile of profiles) {
 await browser.close();
 
 console.table(rows);
-// Markdown table, ready to paste into the README
 const keys = Object.keys(rows[0]);
 console.log(`\n| ${keys.join(" | ")} |\n| ${keys.map(() => "---").join(" | ")} |`);
 for (const row of rows) console.log(`| ${keys.map((k) => row[k]).join(" | ")} |`);

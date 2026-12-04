@@ -10,11 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/*
- * A normal document page, not a scaled Figma frame: 1 spacing unit is a real
- * pixel here, so inputs and text keep their size on every screen (also on a
- * phone held sideways).
- */
+/* plain pixel spacing here, the figma scaling made inputs too small on some screens */
 export default function CheckoutPage() {
   return (
     <ShopProvider>

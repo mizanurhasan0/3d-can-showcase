@@ -14,7 +14,6 @@ test.afterEach(() => {
   expect(errors, "console / page errors").toEqual([]);
 });
 
-/** Opens /checkout with one green and two red cans in the cart. */
 async function openWithCart(page: Page) {
   await page.goto("/checkout");
   await page.evaluate(() =>

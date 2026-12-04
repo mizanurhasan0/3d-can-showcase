@@ -12,7 +12,6 @@ type Errors = Partial<Record<keyof Fields, string>>;
 
 const empty: Fields = { name: "", email: "", message: "" };
 
-/** Returns an error message for every invalid field. */
 function validate({ name, email, message }: Fields): Errors {
   const errors: Errors = {};
   if (name.trim().length < 2) errors.name = "Please enter your name.";
@@ -21,14 +20,10 @@ function validate({ name, email, message }: Fields): Errors {
   return errors;
 }
 
-/** The form sits on a dark rounded panel */
 const card =
   "rounded-[calc(var(--spacing)*24)] border border-white/10 bg-panel p-24 lg:rounded-[calc(var(--spacing)*40)] lg:p-48";
 
-/**
- * Validates on submit, then opens the visitor's mail app with the message
- * filled in (no backend needed for this demo).
- */
+/* no backend, just opens the mail app */
 export function ContactForm() {
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});

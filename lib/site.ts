@@ -1,8 +1,4 @@
-/**
- * Public URL of the site, used for SEO (Open Graph, sitemap, robots).
- * Set NEXT_PUBLIC_SITE_URL when deploying; on Vercel the production
- * domain is picked up automatically.
- */
+/* set NEXT_PUBLIC_SITE_URL on deploy (vercel is automatic) */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL

@@ -7,32 +7,22 @@ import { canImageBox, SHELF_PLACES } from "./shelf-layout";
 
 type ShelfItemProps = {
   product: Product;
-  /** Place on the shelf: 0 = middle, -1 / 1 = next to it, -2 / 2 = edges */
+  /* 0 is middle, -2/2 are the edges */
   offset: number;
-  /** While the shelf slides, the middle picture is shown instead of the flying can */
   moving: boolean;
-  /** Desktop layout? (edge cans are off screen on mobile) */
   isDesktop: boolean;
   onSelect: () => void;
 };
 
-/**
- * One flavour on the shelf: floor shadow, can picture and name/price.
- *
- * Each part is placed for its current shelf place. When the place changes,
- * <Shelf> animates every part from where it was to where it is now
- * (the `data-flip` elements), so the cans slide sideways like a carousel.
- */
 export function ShelfItem({ product, offset, moving, isDesktop, onSelect }: ShelfItemProps) {
   const place = SHELF_PLACES[offset];
   const isMiddle = offset === 0;
   const hiddenOnMobile = !place.onMobile && "max-lg:pointer-events-none max-lg:opacity-0";
-  // Keyboard and screen readers skip cans that are not on screen
+  // hide offscreen cans from keyboard / screen readers
   const offScreen = !place.onMobile && !isDesktop;
 
   return (
     <>
-      {/* Floor shadow (the middle can stands on the glow instead) */}
       <div
         data-flip={`${product.id}:floor`}
         className={cn(boxClasses(false), isMiddle && "opacity-0")}
@@ -41,7 +31,6 @@ export function ShelfItem({ product, offset, moving, isDesktop, onSelect }: Shel
         <Image src="/images/shop/floor-lg.svg" alt="" fill unoptimized />
       </div>
 
-      {/* Can picture */}
       <button
         type="button"
         data-flip={`${product.id}:can`}
@@ -58,7 +47,7 @@ export function ShelfItem({ product, offset, moving, isDesktop, onSelect }: Shel
         )}
         style={boxVars(canImageBox(place.can.mobile), canImageBox(place.can.desktop))}
       >
-        {/* Hidden in the middle at rest: the 3D flying can stands there */}
+        {/* 3d can sits here when idle */}
         <span
           className={cn(
             "absolute inset-0 block transition-opacity duration-300",
@@ -70,7 +59,6 @@ export function ShelfItem({ product, offset, moving, isDesktop, onSelect }: Shel
             alt=""
             fill
             sizes="(min-width: 1024px) 20vw, 40vw"
-            // Off screen at load: let the flying can and the scripts go first
             fetchPriority="low"
             className={cn(
               "object-contain transition-transform duration-500",
@@ -80,7 +68,6 @@ export function ShelfItem({ product, offset, moving, isDesktop, onSelect }: Shel
         </span>
       </button>
 
-      {/* Name, description and price */}
       <div
         data-flip={`${product.id}:info`}
         data-flip-move-only

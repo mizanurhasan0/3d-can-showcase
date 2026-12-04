@@ -6,7 +6,6 @@ type SectionHeadingProps = {
   children?: ReactNode;
 };
 
-/** Big Sakana title + short text, used by the sections after the scroll story. */
 export function SectionHeading({ id, title, children }: SectionHeadingProps) {
   return (
     <div className="mb-32 flex flex-col gap-12 lg:mb-64 lg:flex-row lg:items-end lg:justify-between">

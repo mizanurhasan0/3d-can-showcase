@@ -14,7 +14,6 @@ type FieldProps = {
   }) => ReactNode;
 };
 
-/** Label + input + inline error, wired up for screen readers. */
 export function Field({ label, error, className, children }: FieldProps) {
   const id = useId();
   const errorId = `${id}-error`;

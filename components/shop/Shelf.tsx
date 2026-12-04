@@ -10,9 +10,7 @@ import { ShelfItem } from "./ShelfItem";
 import { AddToCart } from "./AddToCart";
 import { useFlavour } from "./ShopProvider";
 
-/** One shelf step, like the Figma Smart Animate transitions */
 const DURATION = 0.7;
-/** Finger travel (px) that counts as a swipe */
 const SWIPE = 40;
 
 type Snapshot = { rect: DOMRect; opacity: number };
@@ -22,21 +20,9 @@ type PendingMove = {
   oldOffsets: Map<string, number>;
 };
 
-/**
- * The shop shelf: five flavours in a row, the selected one in the middle.
- *
- * Choosing another flavour (click a can, swipe on mobile, arrow buttons or
- * ←/→ keys) slides the whole row sideways, carousel style: every can moves
- * to its new place and grows or shrinks on the way; cans that wrap around
- * leave on one side and come back on the other.
- *
- * Technique: FLIP. We record where every part is (First), let React put
- * them in their new places (Last), then animate each one from its old
- * position to the new one (Invert + Play) with GSAP.
- */
+/* carousel with FLIP: save old positions, update, animate from old to new */
 export function Shelf() {
   const { active, activeIndex, move, shelfMoving, setShelfMoving } = useFlavour();
-  // Same breakpoint as Tailwind `lg`: the edge cans only show on desktop
   const isDesktop = useMediaQuery("(min-width: 64rem)");
   const rowRef = useRef<HTMLDivElement>(null);
   const pending = useRef<PendingMove | null>(null);
@@ -45,7 +31,6 @@ export function Shelf() {
 
   const parts = () => [...rowRef.current!.querySelectorAll<HTMLElement>("[data-flip]")];
 
-  /** Record where everything is right now, then change the flavour */
   const select = (shift: number) => {
     if (!shift) return;
     const before = new Map<string, Snapshot>();
@@ -65,7 +50,6 @@ export function Shelf() {
     move(shift);
   };
 
-  // After React moved everything: animate from the old places to the new ones
   useLayoutEffect(() => {
     const job = pending.current;
     if (!job) return;
@@ -88,7 +72,6 @@ export function Shelf() {
       },
     });
     timeline.current = tl;
-    // Items slide left when moving forward, right when moving back
     const dir = job.shift > 0 ? -1 : 1;
 
     for (const el of els) {
@@ -109,7 +92,7 @@ export function Shelf() {
       };
       const to = { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: lastOpacity };
 
-      // A can "wraps" when it jumps from one end of the row to the other
+      // jumped from one end to the other
       const id = key.split(":")[0];
       const index = products.findIndex((p) => p.id === id);
       const newOffset = offsetFrom(index, activeIndex, products.length);
@@ -120,7 +103,6 @@ export function Shelf() {
         continue;
       }
 
-      // Wrapped around: leave on one side, come back in on the other
       const travel = Math.max(first.rect.width, last.width) * 1.6;
       tl.fromTo(
         el,
@@ -134,11 +116,11 @@ export function Shelf() {
         DURATION / 2,
       );
     }
-    // The flavour changed (activeIndex) — that's what this effect waits for
+    // only run when flavour changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex]);
 
-  // ---- Mobile: the row follows the finger, then settles ------------------
+  // mobile drag
   const onTouchStart = (e: TouchEvent) => {
     touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, dragging: false };
   };
@@ -148,7 +130,7 @@ export function Shelf() {
     const dx = e.touches[0].clientX - t.x;
     const dy = e.touches[0].clientY - t.y;
     if (!t.dragging) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; // vertical = page scroll
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; // vertical swipe = scroll
       t.dragging = true;
       timeline.current?.progress(1);
       setShelfMoving(true);
@@ -190,7 +172,6 @@ export function Shelf() {
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
-        // Desktop: the scene is click-through (see SceneFrame), the cans are not
         className="absolute inset-0 touch-pan-y lg:[&>button]:pointer-events-auto"
       >
         {products.map((product, index) => (
@@ -205,12 +186,6 @@ export function Shelf() {
         ))}
       </div>
 
-      {/*
-        Add the middle flavour to the cart (stays in place).
-        Desktop with a mouse: the box covers the middle can, its name and the
-        button, and the button only shows while you hover it (or tab to it).
-        Touch screens and mobile: always shown.
-      */}
       <div className="group/buy absolute top-648 left-0 flex w-390 justify-center lg:pointer-events-auto lg:top-160 lg:left-816 lg:h-919 lg:w-288 lg:items-end">
         <div className="transition-[opacity,translate] duration-300 group-focus-within/buy:translate-y-0 group-focus-within/buy:opacity-100 group-hover/buy:translate-y-0 group-hover/buy:opacity-100 lg:[@media(hover:hover)]:translate-y-8 lg:[@media(hover:hover)]:opacity-0">
           <AddToCart productId={active.id} />

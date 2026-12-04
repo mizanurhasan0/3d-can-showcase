@@ -4,7 +4,6 @@ import { BRAND, sakanaFont } from "@/lib/brand-image";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Favicon: the Sakana "N" in NITRO yellow on black. */
 export default async function Icon() {
   return new ImageResponse(
     <div

@@ -1,22 +1,15 @@
-export type SocialNetwork = "facebook" | "instagram" | "x" | "linkedin";
+type SocialNetwork = "facebook" | "instagram" | "x" | "linkedin";
 
 export type SocialLink = {
   network: SocialNetwork;
   label: string;
-  /** Icon exported from Figma, in /public/icons */
   icon: string;
-  /** Icon size inside the 42px circle, as in the design */
   iconSize: { width: number; height: number };
-  /**
-   * Builds the share URL for the current page.
-   * `null` = the network has no web share link (Instagram) → copy link instead.
-   */
   shareUrl: ((pageUrl: string, text: string) => string) | null;
 };
 
 const enc = encodeURIComponent;
 
-/** Same order as the Figma social row. */
 export const socialLinks: SocialLink[] = [
   {
     network: "facebook",

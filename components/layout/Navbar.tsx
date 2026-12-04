@@ -13,7 +13,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(sectionIds);
 
-  // Mobile menu: lock page scroll and close with Escape
   useScrollLock(open);
   useEffect(() => {
     if (!open) return;
@@ -25,7 +24,7 @@ export function Navbar() {
   }, [open]);
 
   const close = () => setOpen(false);
-  // Transparent over the scroll story (as in Figma), solid below it
+  // solid bg only after the story
   const solid = active === "gallery" || active === "contact";
 
   return (
@@ -35,7 +34,6 @@ export function Navbar() {
         solid && "bg-ink/70 pb-16 backdrop-blur-md lg:pb-20",
       )}
     >
-      {/* Figma: 1745px wide bar, 32px from the top, logo — links — button */}
       <nav
         aria-label="Main"
         className={cn(
@@ -51,7 +49,6 @@ export function Navbar() {
           Nitro
         </a>
 
-        {/* Desktop links */}
         <ul className="hidden w-848 items-center justify-between lg:flex">
           {navLinks.map((link) => {
             const isActive = active === link.href.slice(1);
@@ -78,7 +75,6 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -102,7 +98,6 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
       <div
         id="mobile-menu"
         hidden={!open}

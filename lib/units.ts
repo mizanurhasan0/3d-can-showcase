@@ -1,15 +1,10 @@
 import type { CSSProperties } from "react";
 
-/** Figma pixels → CSS length in design units (see `--spacing` in globals.css). */
+/* figma px to css */
 export const u = (px: number) => `calc(var(--spacing) * ${px})`;
 
-/** A box in design pixels: position + size. */
 export type Box = { x: number; y: number; w: number; h: number };
 
-/**
- * Turns a mobile box and a desktop box into CSS variables.
- * Use together with the `boxClasses` below.
- */
 export function boxVars(mobile: Box | null, desktop: Box): CSSProperties {
   return {
     ...(mobile && {
@@ -25,7 +20,6 @@ export function boxVars(mobile: Box | null, desktop: Box): CSSProperties {
   } as CSSProperties;
 }
 
-/** Absolute box driven by `boxVars` (hidden on mobile when no mobile box). */
 export const boxClasses = (hasMobile: boolean) =>
   [
     "absolute",

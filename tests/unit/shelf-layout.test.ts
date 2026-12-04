@@ -12,10 +12,8 @@ describe("offsetFrom", () => {
   });
 
   it("wraps around the shortest way", () => {
-    // Active = first product: the last one sits on its left
     expect(offsetFrom(4, 0, 5)).toBe(-1);
     expect(offsetFrom(3, 0, 5)).toBe(-2);
-    // Active = last product: the first one sits on its right
     expect(offsetFrom(0, 4, 5)).toBe(1);
   });
 

@@ -2,7 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 
-/** Smoke tests against the production build (pnpm test:e2e). */
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
@@ -10,7 +9,7 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
-    // The installed Google Chrome (no extra browser download needed)
+    // use installed chrome
     channel: "chrome",
     trace: "on-first-retry",
   },
@@ -22,7 +21,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    // Own build folder: building into .next would break a running `pnpm dev`
+    // don't overwrite the dev .next folder
     command: `pnpm build && pnpm start --port ${PORT}`,
     env: { NEXT_DIST_DIR: ".next-e2e" },
     url: `http://localhost:${PORT}`,

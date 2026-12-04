@@ -13,7 +13,6 @@ const tileSize: Record<GalleryItem["size"], string> = {
   single: "",
 };
 
-/** Image grid; a click opens the picture large in the lightbox. */
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 

@@ -1,18 +1,10 @@
 import type { Box } from "@/lib/units";
 
-/**
- * Where everything sits for each shelf place (offset from the middle can).
- * Desktop values are the Figma frame "Energy Drink 003" (1920 × 1098);
- * mobile values are our 390 × 760 layout.
- */
-export type ShelfPlace = {
-  /** The can itself (not the image, which is bigger because of its shadow) */
+/* positions for each shelf slot */
+type ShelfPlace = {
   can: { desktop: Box; mobile: Box };
-  /** Floor shadow ellipse (desktop only; the middle one uses the glow) */
   floor: Box;
-  /** Top-left of the name / price block (168 px wide) */
   info: { desktop: { x: number; y: number }; mobile: { x: number; y: number } };
-  /** Visible on mobile? (only the middle and its neighbours fit) */
   onMobile: boolean;
 };
 
@@ -56,10 +48,7 @@ export const SHELF_PLACES: Record<number, ShelfPlace> = {
   },
 };
 
-/**
- * The exported can pictures are bigger than the can because they include
- * the blurred side shadow: +40% width, and they start 16% above the can.
- */
+/* images are bigger than the can because of the shadow */
 export const canImageBox = ({ x, y, w, h }: Box): Box => ({
   x,
   y: y - h * 0.16,
@@ -67,7 +56,6 @@ export const canImageBox = ({ x, y, w, h }: Box): Box => ({
   h: h * 1.3075,
 });
 
-/** Shortest offset of product `index` from the middle one (-2 … 2 for 5 products). */
 export function offsetFrom(index: number, activeIndex: number, count: number) {
   let offset = (index - activeIndex) % count;
   if (offset > count / 2) offset -= count;
