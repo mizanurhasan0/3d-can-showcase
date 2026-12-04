@@ -1,9 +1,10 @@
 <div align="center">
 
-# ⚡ NITRO — 3D Can Showcase
+# NITRO 3D Can Showcase
 
-**One can. Three screens. Zero sugar.**
 A scroll-driven landing page for an energy drink, built from a Figma design.
+
+**[Live demo](https://3d-can-showcase.vercel.app/)**
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
@@ -15,16 +16,16 @@ A scroll-driven landing page for an energy drink, built from a Figma design.
 
 </div>
 
-## ✨ Highlights
+## Features
 
-- **Flying can.** One 3D can travels Hero → About → Shop with the scroll, spinning its label on the way.
+- **Flying can.** One 3D can travels from Hero to About to Shop as you scroll, spinning its label on the way.
 - **Shop carousel.** Click, swipe or use the ←/→ keys. Every can slides and resizes; the ends wrap around.
 - **Cart.** Slide-in drawer, quantities, saved across tabs.
 - **Checkout.** Its own page: validated delivery form, editable order summary, cash on delivery (demo) and an order confirmation.
 - **Pixel-matched.** 1 Tailwind unit = 1 Figma pixel, scaled to any screen.
 - **Accessible.** Native `<dialog>`s, keyboard support, live regions, reduced motion.
 
-## 🖥️ Desktop
+## Desktop
 
 | Hero                         | About                              | Shop                                 |
 | ---------------------------- | ---------------------------------- | ------------------------------------ |
@@ -34,32 +35,35 @@ A scroll-driven landing page for an energy drink, built from a Figma design.
 
 <p align="center"><img src="docs/media/contact.jpg" alt="Contact" width="66%" /></p>
 
-## 🛒 Checkout
+## Checkout
 
 | Delivery details and summary         | Order confirmed                |
 | ------------------------------------ | ------------------------------ |
 | ![Checkout](docs/media/checkout.jpg) | ![Order](docs/media/order.jpg) |
 
-## 📱 Mobile
+## Mobile
 
 ![Mobile: Hero, About, Shop, Gallery and Contact](docs/media/mobile.jpg)
 
 <p align="center"><img src="docs/media/checkout-mobile.jpg" alt="Mobile checkout: summary, form and confirmation" width="75%" /></p>
 
-## 🚀 Performance
+## Performance
 
-Home page, production build on localhost, Google Chrome, median of 3 loads (`pnpm perf`).
+Home page, Google Chrome, median of 3 loads (`pnpm perf`), measured on 4 December 2026.
 
-| Profile                           | FCP    | LCP    | TBT  | CLS | JS     |
-| --------------------------------- | ------ | ------ | ---- | --- | ------ |
-| Desktop (1440 × 900)              | 0.04 s | 0.04 s | 0 ms | 0   | 203 KB |
-| Mobile (Pixel 7, slow 4G, 4× CPU) | 0.69 s | 1.51 s | 2 ms | 0   | 203 KB |
+| Profile                           | Where     | FCP    | LCP    | TBT  | CLS | JS     |
+| --------------------------------- | --------- | ------ | ------ | ---- | --- | ------ |
+| Desktop (1440 × 900)              | Live site | 0.40 s | 0.64 s | 0 ms | 0   | 210 KB |
+| Mobile (Pixel 7, slow 4G, 4× CPU) | Live site | 0.84 s | 2.77 s | 3 ms | 0   | 210 KB |
+| Desktop (1440 × 900)              | localhost | 0.04 s | 0.04 s | 0 ms | 0   | 203 KB |
+| Mobile (Pixel 7, slow 4G, 4× CPU) | localhost | 0.69 s | 1.51 s | 2 ms | 0   | 203 KB |
 
-All within Google's "good" range (LCP < 2.5 s, TBT < 200 ms, CLS < 0.1).
-The can is drawn by CSS before JavaScript arrives, so the largest image
+TBT and CLS are within Google's "good" range everywhere. On the live site,
+throttled mobile LCP is slightly above the 2.5 s target.
+The can is placed by CSS before JavaScript arrives, so the largest image
 paints without waiting for GSAP.
 
-## 🛠️ Quick start
+## Getting started
 
 ```bash
 pnpm install
@@ -87,8 +91,8 @@ Browser scripts use your installed Google Chrome. For deployment, set
 
 </details>
 
-## 📝 Notes
+## Notes
 
 - Checkout and the contact form are demos (no backend).
-- The display font _Sakana_ (Drizy Studio) is free for **personal use only**. Keep this repository private, or buy a commercial licence.
+- The display font _Sakana_ (Drizy Studio) is free for **personal use only**; commercial use needs a licence from its author.
 - Code is MIT ([LICENSE](LICENSE)); the font and design assets are not covered.
