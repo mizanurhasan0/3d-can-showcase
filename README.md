@@ -20,7 +20,7 @@ A scroll-driven landing page for an energy drink, built from a Figma design.
 - **Flying can.** One 3D can travels Hero → About → Shop with the scroll, spinning its label on the way.
 - **Shop carousel.** Click, swipe or use the ←/→ keys. Every can slides and resizes; the ends wrap around.
 - **Cart.** Slide-in drawer, quantities, saved across tabs.
-- **Checkout.** Validated delivery form with order summary, on every screen size.
+- **Checkout.** Its own page: validated delivery form, editable order summary, cash on delivery (demo) and an order confirmation.
 - **Pixel-matched.** 1 Tailwind unit = 1 Figma pixel, scaled to any screen.
 - **Accessible.** Native `<dialog>`s, keyboard support, live regions, reduced motion.
 
@@ -34,18 +34,26 @@ A scroll-driven landing page for an energy drink, built from a Figma design.
 
 <p align="center"><img src="docs/media/contact.jpg" alt="Contact" width="66%" /></p>
 
+## 🛒 Checkout
+
+| Delivery details and summary         | Order confirmed                |
+| ------------------------------------ | ------------------------------ |
+| ![Checkout](docs/media/checkout.jpg) | ![Order](docs/media/order.jpg) |
+
 ## 📱 Mobile
 
 ![Mobile: Hero, About, Shop, Gallery and Contact](docs/media/mobile.jpg)
 
+<p align="center"><img src="docs/media/checkout-mobile.jpg" alt="Mobile checkout: summary, form and confirmation" width="75%" /></p>
+
 ## 🚀 Performance
 
-Production build, Google Chrome, median of 3 loads (`pnpm perf`).
+Home page, production build on localhost, Google Chrome, median of 3 loads (`pnpm perf`).
 
 | Profile                           | FCP    | LCP    | TBT  | CLS | JS     |
 | --------------------------------- | ------ | ------ | ---- | --- | ------ |
-| Desktop (1440 × 900)              | 0.06 s | 0.06 s | 0 ms | 0   | 202 KB |
-| Mobile (Pixel 7, slow 4G, 4× CPU) | 0.68 s | 1.58 s | 2 ms | 0   | 202 KB |
+| Desktop (1440 × 900)              | 0.04 s | 0.04 s | 0 ms | 0   | 203 KB |
+| Mobile (Pixel 7, slow 4G, 4× CPU) | 0.69 s | 1.51 s | 2 ms | 0   | 203 KB |
 
 All within Google's "good" range (LCP < 2.5 s, TBT < 200 ms, CLS < 0.1).
 The can is drawn by CSS before JavaScript arrives, so the largest image
