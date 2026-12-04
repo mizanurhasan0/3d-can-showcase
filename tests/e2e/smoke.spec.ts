@@ -100,10 +100,9 @@ test("cart: add, change quantity, checkout", async ({ page }) => {
   await expect(cart.getByText("Total (2 cans)")).toBeVisible();
   await expect(cart.getByText("24.00 $").first()).toBeVisible();
 
-  await cart.getByRole("button", { name: "Checkout" }).click();
-  await expect(cart.getByText("Thank you!")).toBeVisible();
-  await cart.getByRole("button", { name: "Back to shop" }).click();
-  await expect(cart).toBeHidden();
+  await cart.getByRole("link", { name: "Checkout" }).click();
+  await expect(page).toHaveURL(/\/checkout$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Checkout" })).toBeVisible();
 });
 
 test("contact form shows errors for empty fields", async ({ page }) => {

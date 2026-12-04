@@ -1,14 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { formatPrice, getProduct } from "@/data/products";
+import { formatPrice } from "@/data/products";
 import { useScrollLock } from "@/hooks/useScrollLock";
+import { CartLine } from "./CartLine";
 import { useCart } from "./ShopProvider";
-
-const qtyButton =
-  "flex size-32 items-center justify-center border border-white/30 fs-16 transition-colors hover:border-brand hover:text-brand";
 
 /*
  * Slide in / slide out, pure CSS:
@@ -30,12 +27,10 @@ const drawerClasses = [
 /**
  * Cart panel on the right. Uses the native <dialog> element, so focus is
  * trapped inside and Escape closes it for free.
- * Checkout is a demo: there is no payment backend.
  */
 export function CartDrawer() {
-  const { cart, cartCount, cartTotal, setQuantity, clearCart, cartOpen, setCartOpen } = useCart();
+  const { cart, cartCount, cartTotal, setQuantity, cartOpen, setCartOpen } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [ordered, setOrdered] = useState(false);
 
   useScrollLock(cartOpen);
   useEffect(() => {
@@ -46,21 +41,12 @@ export function CartDrawer() {
 
   const close = () => setCartOpen(false);
 
-  const checkout = () => {
-    clearCart();
-    setOrdered(true);
-  };
-
   return (
     <dialog
       ref={dialogRef}
       onClose={close}
       // Click on the dark backdrop closes the cart
       onClick={(e) => e.target === e.currentTarget && close()}
-      // Reset the "Thank you" screen only once the panel has slid out
-      onTransitionEnd={(e) => {
-        if (e.target === e.currentTarget && !e.currentTarget.open) setOrdered(false);
-      }}
       aria-labelledby="cart-title"
       className={drawerClasses}
     >
@@ -79,17 +65,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {ordered ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-16 text-center">
-            <p className="font-display fs-28 text-brand">Thank you!</p>
-            <p className="max-w-280 fs-16 text-white/70">
-              This is a demo store, so no order was placed and no payment was taken.
-            </p>
-            <Button variant="outline" onClick={close}>
-              Back to shop
-            </Button>
-          </div>
-        ) : cart.length === 0 ? (
+        {cart.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-16 text-center">
             <p className="fs-18 text-white/70">Your cart is empty.</p>
             <Button href="#shop" variant="brand" onClick={close}>
@@ -99,59 +75,9 @@ export function CartDrawer() {
         ) : (
           <>
             <ul className="mt-24 flex-1 divide-y divide-white/10 overflow-y-auto">
-              {cart.map((item) => {
-                const product = getProduct(item.id)!;
-                return (
-                  <li key={item.id} className="flex items-center gap-16 py-16">
-                    <div className="relative h-90 w-50 shrink-0">
-                      <Image
-                        src={product.image}
-                        alt=""
-                        fill
-                        sizes="60px"
-                        className="object-contain"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-display fs-18">{product.name}</p>
-                      <p className="fs-14 text-white/60">{formatPrice(product.price)}</p>
-                      <div className="mt-8 flex items-center gap-8">
-                        <button
-                          type="button"
-                          className={qtyButton}
-                          onClick={() => setQuantity(item.id, item.quantity - 1)}
-                          aria-label={`Remove one ${product.name}`}
-                        >
-                          −
-                        </button>
-                        <span className="w-24 text-center fs-16" aria-label="Quantity">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          className={qtyButton}
-                          onClick={() => setQuantity(item.id, item.quantity + 1)}
-                          aria-label={`Add one ${product.name}`}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end gap-8">
-                      <p className="fs-16 font-extrabold">
-                        {formatPrice(product.price * item.quantity)}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setQuantity(item.id, 0)}
-                        className="fs-ui-13 text-white/70 underline transition-colors hover:text-brand"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
+              {cart.map((item) => (
+                <CartLine key={item.id} item={item} setQuantity={setQuantity} />
+              ))}
             </ul>
 
             <div className="border-t border-white/10 pt-20">
@@ -161,7 +87,7 @@ export function CartDrawer() {
                 </span>
                 <span className="font-extrabold">{formatPrice(cartTotal)}</span>
               </div>
-              <Button variant="brand" onClick={checkout} className="mt-20 w-full">
+              <Button href="/checkout" className="mt-20 w-full">
                 Checkout
               </Button>
             </div>

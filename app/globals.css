@@ -200,6 +200,18 @@
     }
   }
 
+  /* Checkout: the same rise, shorter and quicker so the form never waits.
+     Later blocks set `--delay` to follow one after another. */
+  .animate-rise-quick {
+    animation: rise-quick 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  }
+  @keyframes rise-quick {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
   /* Gallery lightbox opening */
   @keyframes lightbox {
     from {
@@ -237,6 +249,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .animate-rise,
+    .animate-rise-quick,
     .animate-swap,
     .animate-scroll-hint,
     .animate-can-in,

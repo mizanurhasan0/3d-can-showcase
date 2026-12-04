@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { Field, fieldClass } from "@/components/ui/Field";
 import { contactEmail } from "@/data/contact";
+import { isEmail } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
 
 type Fields = { name: string; email: string; message: string };
@@ -14,14 +16,10 @@ const empty: Fields = { name: "", email: "", message: "" };
 function validate({ name, email, message }: Fields): Errors {
   const errors: Errors = {};
   if (name.trim().length < 2) errors.name = "Please enter your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-    errors.email = "Please enter a valid email.";
+  if (!isEmail(email)) errors.email = "Please enter a valid email.";
   if (message.trim().length < 10) errors.message = "Message should be at least 10 characters.";
   return errors;
 }
-
-const fieldClass =
-  "w-full border-b border-white/30 bg-transparent py-14 fs-ui-16 text-white outline-none transition-colors placeholder:text-white/55 focus:border-brand";
 
 /** The form sits on a dark rounded panel */
 const card =
@@ -119,34 +117,5 @@ export function ContactForm() {
         Send message
       </Button>
     </form>
-  );
-}
-
-type FieldProps = {
-  label: string;
-  error?: string;
-  children: (props: {
-    id: string;
-    "aria-invalid": boolean;
-    "aria-describedby"?: string;
-  }) => ReactNode;
-};
-
-/** Label + input + inline error, wired up for screen readers. */
-function Field({ label, error, children }: FieldProps) {
-  const id = `contact-${label.toLowerCase()}`;
-  const errorId = `${id}-error`;
-  return (
-    <div className="flex flex-col gap-4">
-      <label htmlFor={id} className="fs-ui-13 tracking-[0.08em] text-white/60 uppercase">
-        {label}
-      </label>
-      {children({ id, "aria-invalid": !!error, "aria-describedby": error ? errorId : undefined })}
-      {error && (
-        <p id={errorId} className="fs-ui-13 text-danger">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

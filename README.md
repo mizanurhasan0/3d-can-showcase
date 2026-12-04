@@ -20,6 +20,7 @@ A scroll-driven landing page for an energy drink, built from a Figma design.
 - **Flying can.** One 3D can travels Hero → About → Shop with the scroll, spinning its label on the way.
 - **Shop carousel.** Click, swipe or use the ←/→ keys. Every can slides and resizes; the ends wrap around.
 - **Cart.** Slide-in drawer, quantities, saved across tabs.
+- **Checkout.** Validated delivery form with order summary, on every screen size.
 - **Pixel-matched.** 1 Tailwind unit = 1 Figma pixel, scaled to any screen.
 - **Accessible.** Native `<dialog>`s, keyboard support, live regions, reduced motion.
 
