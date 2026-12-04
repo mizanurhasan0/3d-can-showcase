@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — taken from the Figma file.
+ * Tailwind v4 turns every `--color-*` / `--font-*` here into utilities,
+ * e.g. `bg-brand`, `text-brand`, `font-display`.
+ */
+@theme {
+  /* Colors */
+  --color-brand: #e0e600; /* NITRO yellow-green */
+  --color-brand-dark: #aeb300; /* middle stop of the big "NITRO" gradient */
+  --color-brand-deep: #7d8000; /* darkest stop of the big "NITRO" gradient */
+  --color-ink: #000000;
+  --color-muted: rgb(255 255 255 / 0.58); /* "High intensity" product text */
+  --color-panel: #0d0d0d; /* cart drawer */
+  --color-tile: #111111; /* gallery tiles */
+  --color-danger: #ff6b6b; /* form errors */
+
+  /* Fonts (CSS variables are injected by next/font in app/layout.tsx) */
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sakana), var(--font-outfit), sans-serif;
+}
+
+/*
+ * DESIGN UNITS
+ * 1 spacing unit = 1 pixel of the Figma design, scaled to the screen.
+ * So `top-318 w-896` means "318px / 896px in Figma", on any screen size.
+ *
+ * - Mobile (< 1024px): layout is drawn on a 390 × 760 frame.
+ * - Desktop (≥ 1024px): the Figma frame is 1920 × 1098.
+ * `min()` keeps the whole frame inside the screen (width AND height).
+ */
+:root {
+  /* Max width of the desktop design frame (the "container") */
+  --frame-max: 1920px;
+  /* Page width without the scrollbar. 100vw includes a classic scrollbar
+     (Windows, or "always show scrollbars" on a Mac), which would push the
+     design frame ~8px to the left. The script in app/layout.tsx sets the
+     real width; 100vw is only the fallback. */
+  --page-width: 100vw;
+  --spacing: min(calc(var(--page-width) / 390), calc(100svh / 760));
+  /* Keep the scrollbar space when a dialog locks scrolling, so nothing jumps */
+  scrollbar-gutter: stable;
+}
+@media (min-width: 64rem) {
+  :root {
+    /* Never wider than the Figma frame: on big monitors the content stays
+       1920px wide and centered (like a container), backgrounds stay full width */
+    --spacing: min(
+      calc(var(--page-width) / 1920),
+      calc(100svh / 900),
+      calc(var(--frame-max) / 1920)
+    );
+  }
+}
+
+/*
+ * Page width for the sections below the scroll story, navbar and footer:
+ * mobile frame (390) → fluid on tablets → Figma frame (1920) on desktop.
+ */
+@utility page-container {
+  margin-inline: auto;
+  width: calc(var(--spacing) * 390);
+  padding-inline: calc(var(--spacing) * 20);
+  @media (width >= 48rem) {
+    width: 100%;
+    padding-inline: calc(var(--spacing) * 40);
+  }
+  @media (width >= 64rem) {
+    width: calc(var(--spacing) * 1920);
+    padding-inline: calc(var(--spacing) * 88);
+  }
+}
+
+/* Font size in design units: `fs-16` = 16px in Figma (never below 11px).
+   Scales with the frame, like the layout. For display text and text in
+   fixed-size boxes. */
+@utility fs-* {
+  font-size: max(11px, calc(var(--spacing) * --value(number)));
+}
+
+/* Reading / UI text (navbar, buttons, paragraphs, forms): grows with the
+   frame but never gets smaller than its Figma size, so `fs-ui-16` is at
+   least 16px even on a laptop where the frame is scaled down. */
+@utility fs-ui-* {
+  font-size: max(calc(--value(number) * 1px), calc(var(--spacing) * --value(number)));
+}
+
+@layer base {
+  body {
+    /* Page background = radial glow from the Figma frame fill */
+    background:
+      radial-gradient(ellipse at 50% 46%, #272727 0%, #141414 30%, #0a0a0a 55%, #000000 80%) fixed,
+      var(--color-ink);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Big "NITRO" headline: radial gradient from the Figma text fill */
+  .text-brand-gradient {
+    background-image: radial-gradient(
+      52.8% 52.8% at 54.1% 67.6%,
+      var(--color-brand-deep) 0%,
+      var(--color-brand-dark) 50%,
+      var(--color-brand) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* The gradient is only painted inside the box, but the italic display
+       font leans past it (the last "O" sticks out on the right). Extra
+       padding gives it room; the negative margin keeps the text in place. */
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+  }
+
+  /*
+   * Flying can before JavaScript: stand it in its Hero slot with CSS, so it
+   * paints as soon as its image arrives (it is the page's largest element,
+   * so this is what sets LCP). Same box and maths as CanStory's measure():
+   * width = the biggest slot's can width, top-left at 0,0, and only a
+   * transform moves it, so GSAP taking over is not a layout shift.
+   *   mobile  width 149.6, Hero slot centre 50% / 50% − 95.35, scale 87.3/149.6
+   *   desktop width 564,   Hero slot centre 50% / 50% − 61.07, scale 339.86/564
+   *   (y also subtracts half the can's height: width × 896/340 / 2)
+   * CanStory adds `story-ready` to <html> once GSAP has placed the can.
+   */
+  html:not(.story-ready) [data-can] {
+    --can-w: 149.6;
+    --can-y: 95.35;
+    --can-scale: 0.5836;
+    width: calc(var(--spacing) * var(--can-w));
+    transform: translate(
+        calc(var(--page-width) / 2 - var(--spacing) * var(--can-w) / 2),
+        calc(50svh - var(--spacing) * (var(--can-y) + var(--can-w) * 448 / 340))
+      )
+      rotate(90deg) scale(var(--can-scale));
+  }
+  @media (width >= 64rem) {
+    html:not(.story-ready) [data-can] {
+      --can-w: 564;
+      --can-y: 61.07;
+      --can-scale: 0.6026;
+    }
+  }
+  /* The label turned as in the Hero slot (HeroScene `label={-6.38}`) */
+  html:not(.story-ready) [data-can-label] {
+    transform: translateX(-6.38%);
+  }
+  /* Opened on another screen (#shop …): wait for GSAP to place the can */
+  html.can-defer:not(.story-ready) [data-can] {
+    visibility: hidden;
+  }
+  /* The can drops in on load */
+  .animate-can-in {
+    animation: can-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+  @keyframes can-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 60));
+    }
+  }
+
+  /* Mobile hero "Scroll" hint: a short line runs down, again and again */
+  .animate-scroll-hint {
+    animation: scroll-hint 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes scroll-hint {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(200%);
+    }
+  }
+
+  /* Outlined display text (footer wordmark) */
+  .text-outline-brand {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(224 230 0 / 0.35);
+  }
+
+  /* Soft entrance for hero text (pure CSS, so no flash before JS loads) */
+  .animate-rise {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  /* Gallery lightbox opening */
+  @keyframes lightbox {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  /* Rises into view while it scrolls in (scroll-driven, no JS). Browsers
+     without scroll timelines simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 75%;
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 60));
+    }
+  }
+
+  /* Shelf cans / product info fading in after a flavour change */
+  .animate-swap {
+    animation: swap 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(4%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rise,
+    .animate-swap,
+    .animate-scroll-hint,
+    .animate-can-in,
+    .reveal {
+      animation: none;
+    }
+  }
+}
